@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>리믹스 사운드 마스터링 v1.0.2 | Suno AI 무료 로컬 마스터링 스튜디오</title>
+    <meta
+      name="description"
+      content="Suno AI 및 개인 음원을 외부 서버 전송 없이 100% 내 PC 로컬에서 32-bit Float DSP로 마스터링하고 24-bit/44.1kHz 무손실 WAV로 출력하는 무료 Windows 스튜디오 앱"
+    />
+    <meta property="og:title" content="리믹스 사운드 마스터링 v1.0.2 — Suno AI 무료 로컬 마스터링 스튜디오" />
+    <meta property="og:description" content="AI 자동 튜닝 · 60개 프리셋 · 9-Band EQ · 18개 스튜디오 다이얼 · 프리렌더 QC 100점 자동 보정 · 24-bit 무손실 WAV" />
+    <meta property="og:image" content="assets/screen_step2_ai.jpg" />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Sticky Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <img src="assets/icon.png" alt="리믹스 사운드 마스터링 아이콘" class="brand-icon" />
+          <div>
+            <div class="brand-row">
+              <span class="brand-name">리믹스 사운드 마스터링</span>
+              <span class="ver-pill">v1.0.2</span>
+            </div>
+            <span class="brand-sub">Remix Sound Mastering Studio</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#demo">시연 영상</a>
+          <a href="#screenshots">화면 미리보기</a>
+          <a href="#features">핵심 기능</a>
+          <a href="#workflow">1분 가이드</a>
+          <a href="#download" class="nav-cta">무료 다운로드</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="dot"></span>
+              <span>100% 무료 · 서버 업로드 ZERO · Windows 단독 실행 (.exe)</span>
+            </div>
+
+            <h1 class="hero-title">
+              수노(Suno) AI 음악을<br />
+              <span class="gold-gradient">진짜 스튜디오 음반처럼.</span>
+            </h1>
+
+            <p class="hero-desc">
+              곡은 잘 뽑았는데 어딘가 작고, 저음은 뭉쳐 있고, 보컬이 반주 뒤에 묻혀 있나요?
+              파일 하나만 끌어다 놓으세요. 외부 서버 전송 없이 <strong>100% 내 PC 로컬 32-bit Float DSP</strong>로
+              자동 튜닝부터 프리렌더 QC 100점 보정, <strong>24-bit / 44.1kHz 무손실 WAV</strong> 완성까지 한 번에 끝냅니다.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="https://github.com/cybereun/remix-sound-mastering-web/releases/download/v1.0.2/RemixSoundMastering-Setup-1.0.2.exe"
+                class="btn btn-primary"
+              >
+                <span class="btn-icon">↓</span>
+                <span>Windows 무료 설치파일 받기 (v1.0.2)</span>
+              </a>
+              <button type="button" id="jumpAbBtn" class="btn btn-secondary">
+                <span>▶ 0:50 원본 vs 마스터 비교 듣기</span>
+              </button>
+            </div>
+
+            <div class="trust-row">
+              <span>● 로그인·결제 없음</span>
+              <span>● 100% 오프라인 실행</span>
+              <span>● MP3 · WAV · FLAC · M4A · OGG 지원</span>
+            </div>
+          </div>
+
+          <!-- Right: 9:16 Smartphone Reels Video Frame -->
+          <div class="hero-phone-wrap" id="demo">
+            <div class="phone-bezel">
+              <div class="phone-top-bar">
+                <span class="phone-speaker"></span>
+              </div>
+              <video
+                id="promoVideo"
+                class="phone-video"
+                controls
+                playsinline
+                preload="metadata"
+                poster="assets/promo_poster.jpg"
+              >
+                <source src="assets/promo_reels.mp4" type="video/mp4" />
+                브라우저가 HTML5 비디오를 지원하지 않습니다.
+              </video>
+              <div class="phone-caption-bar">
+                <span class="mono">76s PROMO · 1080×1920</span>
+                <button type="button" id="jumpAbMini" class="mini-jump">
+                  0:50 A/B 비교 바로가기 →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDIO SPECS STRIP -->
+      <section class="specs-strip">
+        <div class="container specs-grid">
+          <div class="spec-item">
+            <div class="spec-val mono">32-bit</div>
+            <div class="spec-label">내부 Float DSP 엔진</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val mono">4x OS</div>
+            <div class="spec-label">DSP 터보 오버샘플링</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val mono">60+</div>
+            <div class="spec-label">전용 프리셋 + 내 프리셋</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val mono">18 + 9</div>
+            <div class="spec-label">조그 다이얼 · 그래픽 EQ</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val mono">24-bit</div>
+            <div class="spec-label">44.1kHz 무손실 WAV</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REAL APP SCREENSHOTS SHOWCASE -->
+      <section class="section" id="screenshots">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag mono">ACTUAL STUDIO CONSOLE v1.0.2</span>
+            <h2>실제 프로그램 화면 미리보기</h2>
+            <p>눈이 편안한 매트 다크 차콜 &amp; 웜 앰버 하드웨어 콘솔 디자인. 이미지를 클릭하면 크게 볼 수 있습니다.</p>
+          </div>
+
+          <!-- Interactive Tabs -->
+          <div class="shot-tabs" role="tablist">
+            <button type="button" class="shot-tab active" data-shot="step2">STEP 2 · AI 자동 튜닝 &amp; 음량 보정 비교</button>
+            <button type="button" class="shot-tab" data-shot="presets">STEP 3 · 60개 전용 프리셋</button>
+            <button type="button" class="shot-tab" data-shot="dials">STEP 3 · 9-Band EQ &amp; 18 다이얼</button>
+            <button type="button" class="shot-tab" data-shot="qc">STEP 4 · QC 100점 PASS &amp; WAV</button>
+          </div>
+
+          <div class="shot-stage studio-rack">
+            <img
+              id="activeShotImg"
+              src="assets/screen_step2_ai.jpg"
+              alt="리믹스 사운드 마스터링 실제 화면"
+              class="shot-main-img"
+            />
+            <div class="shot-caption">
+              <strong id="activeShotTitle">STEP 2 · 파일 로드 즉시 AI 자동 튜닝 &amp; 실시간 LUFS 모니터</strong>
+              <p id="activeShotDesc">
+                음원을 불러오면 저음 뭉침·보컬 묻힘·고역 감쇠를 자동 진단하고 4가지 스타일(#1 밸런스 ~ #4 펀치&amp;와이드)로 즉시 튜닝합니다.
+                실시간 음량 보정 비교(dB 표시)와 단축키 B로 원본과 공정하게 비교하세요.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4-Card Thumbnail Grid -->
+          <div class="shot-thumb-grid">
+            <button type="button" class="thumb-card active" data-shot="step2">
+              <img src="assets/screen_step2_ai.jpg" alt="STEP 2 AI 자동 튜닝" loading="lazy" />
+              <span>STEP 2 · AI 자동 튜닝</span>
+            </button>
+            <button type="button" class="thumb-card" data-shot="presets">
+              <img src="assets/screen_step3_presets.jpg" alt="60개 마스터링 프리셋" loading="lazy" />
+              <span>STEP 3 · 60개 프리셋 &amp; 내 프리셋</span>
+            </button>
+            <button type="button" class="thumb-card" data-shot="dials">
+              <img src="assets/screen_step3_dials.jpg" alt="9-Band EQ 및 18개 스튜디오 다이얼" loading="lazy" />
+              <span>STEP 3 · 9-Band EQ &amp; 18 다이얼</span>
+            </button>
+            <button type="button" class="thumb-card" data-shot="qc">
+              <img src="assets/screen_step4_qc_pass.jpg" alt="프리렌더 QC 100점 PASS 및 24-bit WAV 출력" loading="lazy" />
+              <span>STEP 4 · QC 100점 &amp; 24-bit WAV</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE FEATURES BENTO GRID -->
+      <section class="section section-alt" id="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag mono">PRO AUDIO DSP ARCHITECTURE</span>
+            <h2>단순히 소리만 키우는 앱이 아닙니다</h2>
+            <p>음압·음색·다이내믹·공간감·품질 검증까지 실제 마스터링 스튜디오의 핵심 체인을 그대로 담았습니다.</p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card studio-rack">
+              <div class="card-badge mono">01 · AUTO TUNE</div>
+              <h3>원클릭 자동 튜닝 (4가지 스타일)</h3>
+              <p>
+                외부 AI 서버 없이 로컬 DSP가 6개 주파수 대역·LUFS·트루피크·위상을 정밀 진단합니다.
+                <strong>스튜디오 밸런스 · 보컬 포커스 · 아날로그 온기 · 펀치 &amp; 와이드</strong> 4가지 해석을 클릭 한 번으로 비교하세요.
+              </p>
+            </article>
+
+            <article class="bento-card studio-rack">
+              <div class="card-badge mono">02 · 4x OVERSAMPLING</div>
+              <h3>DSP 터보 vs 에코 모드</h3>
+              <p>
+                진공관·테이프·드라이브·익사이터·브릭월 리미터 등 비선형 구간에 <strong>4배 오버샘플링</strong>을 적용해
+                에일리어싱 없는 매끄러운 고역을 완성합니다. 노트북 배터리가 필요할 땐 에코 모드로 전환하세요.
+              </p>
+            </article>
+
+            <article class="bento-card studio-rack">
+              <div class="card-badge mono">03 · PRECISION CONSOLE</div>
+              <h3>60개 프리셋 · 9-Band EQ · 18 다이얼</h3>
+              <p>
+                Suno AI 특화 10종을 포함한 60개 전용 프리셋, 실시간 EQ 커브, 18개 스튜디오 조그 다이얼을 제공합니다.
+                마음에 드는 세팅은 <strong>★ 내 프리셋</strong>에 영구 저장하고 <code>Ctrl+Z</code>로 최대 40단계 실행 취소가 가능합니다.
+              </p>
+            </article>
+
+            <article class="bento-card studio-rack">
+              <div class="card-badge mono">04 · FAIR A/B COMPARE</div>
+              <h3>실시간 LUFS &amp; 정밀 음량 보정 비교</h3>
+              <p>
+                ITU-R BS.1770-4 K-Weighting 실시간 LUFS·트루피크·위상 미터를 제공합니다.
+                <strong>음량 보정 비교</strong>를 켜면 원본과 마스터의 실제 RMS 차이를 실시간 측정해(-X.X dB 표시), 소리 크기에 속지 않고 순수 음질만 비교할 수 있습니다.
+              </p>
+            </article>
+
+            <article class="bento-card studio-rack">
+              <div class="card-badge mono">05 · PRE-RENDER QC</div>
+              <h3>프리렌더 QC 6항목 &amp; 원클릭 자동 보정</h3>
+              <p>
+                최종 저장 전 통합 LUFS·트루피크·디지털 클리핑·DC 오프셋·주파수 밸런스·위상을 실제 DSP 체인으로 검사합니다.
+                문제가 있으면 <strong>원클릭 자동 보정</strong>으로 실제 파라미터에 반영해 100점 PASS를 맞춥니다.
+              </p>
+            </article>
+
+            <article class="bento-card studio-rack">
+              <div class="card-badge mono">06 · STUDIO DELIVERY</div>
+              <h3>S-Curve 페이드 &amp; 24-bit 무손실 WAV</h3>
+              <p>
+                Suno 곡의 갑작스러운 엔딩을 부드럽게 정리하는 코사인 S-Curve 페이드 인/아웃과 TPDF 스튜디오 디더링을 지원합니다.
+                실시간 청음과 100% 동일한 엔진으로 <strong>24-bit / 44.1kHz 무손실 WAV</strong>를 출력합니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-STEP 1-MINUTE WORKFLOW -->
+      <section class="section" id="workflow">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag mono">1-MINUTE WORKFLOW</span>
+            <h2>초보자도 1분 만에 끝내는 4단계</h2>
+            <p>앱 안의 [도움말 → 초보 가이드]에서 빨간 박스 + 풍선말 15단계 화면 투어도 언제든 실행할 수 있습니다.</p>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card studio-rack">
+              <div class="step-num mono">STEP 01</div>
+              <h3>음원 파일 드래그</h3>
+              <p>MP3, WAV, FLAC, M4A, OGG 파일을 끌어다 놓습니다. 서버로 올라가지 않고 내 PC에서 즉시 열립니다.</p>
+            </div>
+            <div class="step-card studio-rack">
+              <div class="step-num mono">STEP 02</div>
+              <h3>AI 자동 튜닝 &amp; 비교</h3>
+              <p><code>Space</code> 재생, <code>B</code> 원본 비교로 변화를 확인하고 목표 플랫폼(-14 / -16 / -8 LUFS)을 고릅니다.</p>
+            </div>
+            <div class="step-card studio-rack">
+              <div class="step-num mono">STEP 03</div>
+              <h3>프리셋 · EQ · 다이얼</h3>
+              <p>Suno 특화 프리셋 1개만 골라도 충분하며, 필요하면 EQ·조그 다이얼로 취향대로 미세 조정합니다.</p>
+            </div>
+            <div class="step-card studio-rack">
+              <div class="step-num mono">STEP 04</div>
+              <h3>QC 100점 &amp; WAV 저장</h3>
+              <p>원클릭 자동 보정 → 페이드 아웃 1.5~3초 → 24-bit/44.1kHz 무손실 WAV 다운로드로 완성!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOWNLOAD CTA SECTION -->
+      <section class="section download-section" id="download">
+        <div class="container">
+          <div class="download-box studio-rack">
+            <img src="assets/icon.png" alt="리믹스 사운드 마스터링" class="download-icon" />
+            <span class="ver-pill">Build v1.0.2 · Windows x64</span>
+            <h2>지금 무료로 설치하고<br />내 AI 음악의 차이를 직접 들어보세요</h2>
+            <p class="download-meta mono">
+              RemixSoundMastering-Setup-1.0.2.exe · 90.9 MB · Windows 10 / 11 (64-bit)
+            </p>
+
+            <a
+              href="https://github.com/cybereun/remix-sound-mastering-web/releases/download/v1.0.2/RemixSoundMastering-Setup-1.0.2.exe"
+              class="btn btn-primary btn-lg"
+            >
+              <span class="btn-icon">↓</span>
+              <span>RemixSoundMastering-Setup-1.0.2.exe 무료 다운로드</span>
+            </a>
+
+            <div class="smartscreen-note">
+              <strong>설치 시 안내 (Windows Defender SmartScreen):</strong>
+              개인 개발자 무료 배포용 미서명 설치 파일이므로 최초 실행 시 파란색 Windows 보호 창이 뜰 수 있습니다.
+              창에서 <strong>[추가 정보] → [실행]</strong>을 누르시면 안전하게 설치됩니다. (외부 통신 없이 100% 로컬 동작)
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <img src="assets/icon.png" alt="" class="footer-icon" />
+          <strong>리믹스 사운드 마스터링</strong>
+          <span class="ver-pill">Build v1.0.2</span>
+          <span class="footer-sep">|</span>
+          <span>100% Browser-Local &amp; Desktop 32-bit Float DSP</span>
+        </div>
+        <div class="footer-right mono">
+          Developer <span class="gold-text">@Lebi_Cybereun</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="닫기">×</button>
+      <img id="lightboxImg" src="" alt="확대 미리보기" />
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
