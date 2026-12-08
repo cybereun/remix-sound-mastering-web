@@ -258,6 +258,51 @@ body {
   color: var(--dim);
 }
 
+/* Live Visitor & Download Telemetry Bar */
+.live-stats {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  border-radius: 14px;
+  border-color: rgba(223, 160, 60, 0.28);
+}
+
+.live-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.live-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.live-stat-val {
+  font-size: 19px;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+.live-stat-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(68, 74, 88, 0.65);
+}
+
+.download-live-count {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.download-live-count strong {
+  color: #f3f4f6;
+}
+
 /* Smartphone Video Bezel */
 .hero-phone-wrap {
   display: flex;

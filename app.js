@@ -83,3 +83,68 @@ lightbox?.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeLightbox();
 });
+
+// =========================================================================
+// Live Visitor (Total & KST Daily) & Download Counter (Abacus Free Counter API)
+// =========================================================================
+const COUNTER_NS = 'lebicybereun-remix-sound-mastering-v1';
+const COUNTER_API = 'https://abacus.jasoncameron.dev';
+
+function getKstDateKey() {
+  const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10); // YYYY-MM-DD
+}
+
+function renderStat(name, value) {
+  const text = typeof value === 'number' && Number.isFinite(value)
+    ? value.toLocaleString('ko-KR')
+    : '—';
+  document.querySelectorAll(`[data-stat="${name}"]`).forEach((el) => {
+    el.textContent = text;
+  });
+}
+
+async function counterRequest(action, key, keepalive = false) {
+  const url = `${COUNTER_API}/${action}/${COUNTER_NS}/${key}`;
+  try {
+    const res = await fetch(url, { mode: 'cors', keepalive });
+    if (res.status === 404) return 0;
+    if (!res.ok) return null;
+    const data = await res.json();
+    return typeof data?.value === 'number' ? data.value : null;
+  } catch {
+    return null;
+  }
+}
+
+async function initLiveStats() {
+  const todayKey = `visits_${getKstDateKey()}`;
+  const sessionFlag = `rsm_counted_${todayKey}`;
+  const alreadyCounted = sessionStorage.getItem(sessionFlag) === '1';
+
+  const visitAction = alreadyCounted ? 'get' : 'hit';
+  const [totalVisits, todayVisits, totalDownloads] = await Promise.all([
+    counterRequest(visitAction, 'visits'),
+    counterRequest(visitAction, todayKey),
+    counterRequest('get', 'downloads'),
+  ]);
+
+  if (!alreadyCounted && totalVisits !== null) {
+    sessionStorage.setItem(sessionFlag, '1');
+  }
+
+  if (totalVisits !== null) renderStat('visits', totalVisits);
+  if (todayVisits !== null) renderStat('today', todayVisits);
+  if (totalDownloads !== null) renderStat('downloads', totalDownloads);
+}
+
+// Track every Google Drive download button click
+document.querySelectorAll('[data-track="download"]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    counterRequest('hit', 'downloads', true).then((val) => {
+      if (val !== null) renderStat('downloads', val);
+    });
+  });
+});
+
+initLiveStats();

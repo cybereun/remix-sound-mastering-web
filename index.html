@@ -71,6 +71,7 @@
                 href="https://drive.google.com/drive/folders/16xmVSRxr0aQrMW0K-tc_LOR4Ht3Rz9Gs?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-track="download"
                 class="btn btn-primary"
               >
                 <span class="btn-icon">↓</span>
@@ -85,6 +86,24 @@
               <span>● 로그인·결제 없음</span>
               <span>● 100% 오프라인 실행</span>
               <span>● MP3 · WAV · FLAC · M4A · OGG 지원</span>
+            </div>
+
+            <!-- Live Visitor & Download Telemetry -->
+            <div class="live-stats studio-rack" aria-label="실시간 방문자 및 다운로드 현황">
+              <div class="live-stat-item">
+                <span class="live-stat-label">누적 방문자</span>
+                <strong class="live-stat-val mono" data-stat="visits">—</strong>
+              </div>
+              <div class="live-stat-divider"></div>
+              <div class="live-stat-item">
+                <span class="live-stat-label">오늘 방문</span>
+                <strong class="live-stat-val mono" data-stat="today">—</strong>
+              </div>
+              <div class="live-stat-divider"></div>
+              <div class="live-stat-item">
+                <span class="live-stat-label">누적 다운로드</span>
+                <strong class="live-stat-val mono gold-text" data-stat="downloads">—</strong>
+              </div>
             </div>
           </div>
 
@@ -313,11 +332,16 @@
               href="https://drive.google.com/drive/folders/16xmVSRxr0aQrMW0K-tc_LOR4Ht3Rz9Gs?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
+              data-track="download"
               class="btn btn-primary btn-lg"
             >
               <span class="btn-icon">↓</span>
               <span>Google Drive 무료 다운로드 폴더 열기</span>
             </a>
+
+            <p class="download-live-count mono">
+              누적 방문 <strong data-stat="visits">—</strong>회 · 누적 다운로드 <strong class="gold-text" data-stat="downloads">—</strong>회
+            </p>
 
             <div class="smartscreen-note">
               <strong>설치 시 안내 (Windows Defender SmartScreen):</strong>
