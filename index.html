@@ -37,6 +37,7 @@
 
         <nav class="nav-links" aria-label="Primary">
           <a href="#demo">시연 영상</a>
+          <a href="#ab-example">음질 비교 예시</a>
           <a href="#screenshots">화면 미리보기</a>
           <a href="#features">핵심 기능</a>
           <a href="#workflow">1분 가이드</a>
@@ -157,6 +158,61 @@
           <div class="spec-item">
             <div class="spec-val mono">24-bit</div>
             <div class="spec-label">44.1kHz 무손실 WAV</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REAL MASTERING A/B EXAMPLE -->
+      <section class="section section-alt" id="ab-example">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-tag mono">REAL MASTERING A/B EXAMPLE</span>
+            <h2>실제 마스터링 전/후 비교 예시</h2>
+            <p>
+              <strong>《오늘 하루만 쉴래》</strong> 동일 후렴구 40초 비교 영상입니다.
+              앞 20초는 <strong>원본</strong>, 뒤 20초는 <strong>리믹스 사운드 마스터링 v1.0.2</strong> 적용 결과물입니다.
+              이어폰이나 헤드폰으로 음압·보컬 선명도·공간감의 차이를 직접 확인해 보세요.
+            </p>
+          </div>
+
+          <div class="ab-stage studio-rack">
+            <div class="ab-rack-head">
+              <div id="abLiveBadge" class="ab-live-badge is-before">
+                <span class="ab-dot"></span>
+                <span id="abLiveLabel">00:00 ~ 00:20 · 마스터링 전(원본)</span>
+              </div>
+              <span class="mono ab-track-meta">《오늘 하루만 쉴래》 · 40s LP A/B · 1080p</span>
+            </div>
+
+            <video
+              id="abExampleVideo"
+              class="ab-video"
+              controls
+              playsinline
+              preload="metadata"
+              poster="assets/ab_example_poster.jpg"
+            >
+              <source src="assets/ab_example_oneul.mp4" type="video/mp4" />
+              브라우저가 HTML5 비디오를 지원하지 않습니다.
+            </video>
+
+            <div class="ab-controls-bar">
+              <div class="ab-btn-group">
+                <button type="button" id="abPlayBefore" class="ab-switch-btn active">
+                  <span class="mono">00:00</span>
+                  <span>원본 듣기 (0~20초)</span>
+                </button>
+                <button type="button" id="abPlayAfter" class="ab-switch-btn is-master">
+                  <span class="mono">00:20</span>
+                  <span>마스터링 후 바로 듣기 (20~40초)</span>
+                </button>
+              </div>
+              <div class="ab-metrics-row mono">
+                <span class="ab-metric-chip">동일 후렴구 20s vs 20s</span>
+                <span class="ab-metric-chip gold-chip">RMS -17.8 → -15.6 dBFS (+2.1 dB)</span>
+                <span class="ab-metric-chip">24-bit / 44.1kHz WAV</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

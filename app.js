@@ -42,8 +42,11 @@ thumbs.forEach((el) => el.addEventListener('click', () => selectShot(el.dataset.
 
 // Jump directly to 0:50 A/B Comparison in the embedded promo video
 const video = document.getElementById('promoVideo');
+const abVideo = document.getElementById('abExampleVideo');
+
 function jumpToAbCompare() {
   if (!video) return;
+  if (abVideo && !abVideo.paused) abVideo.pause();
   video.scrollIntoView({ behavior: 'smooth', block: 'center' });
   const seekAndPlay = () => {
     video.currentTime = 50.0;
@@ -59,6 +62,55 @@ function jumpToAbCompare() {
 
 document.getElementById('jumpAbBtn')?.addEventListener('click', jumpToAbCompare);
 document.getElementById('jumpAbMini')?.addEventListener('click', jumpToAbCompare);
+
+// Real Mastering 40s Vinyl LP A/B Example Player Controls
+const abLiveBadge = document.getElementById('abLiveBadge');
+const abLiveLabel = document.getElementById('abLiveLabel');
+const abPlayBeforeBtn = document.getElementById('abPlayBefore');
+const abPlayAfterBtn = document.getElementById('abPlayAfter');
+
+function updateAbUiState(currentTime) {
+  const isAfter = currentTime >= 20.0;
+  if (abLiveBadge) {
+    abLiveBadge.classList.toggle('is-after', isAfter);
+    abLiveBadge.classList.toggle('is-before', !isAfter);
+  }
+  if (abLiveLabel) {
+    abLiveLabel.textContent = isAfter
+      ? '00:20 ~ 00:40 · 마스터링 후 (리믹스 사운드 마스터링 v1.0.2)'
+      : '00:00 ~ 00:20 · 마스터링 전(원본)';
+  }
+  abPlayBeforeBtn?.classList.toggle('active', !isAfter);
+  abPlayAfterBtn?.classList.toggle('active', isAfter);
+}
+
+function seekAbExample(seconds) {
+  if (!abVideo) return;
+  if (video && !video.paused) video.pause();
+  const runSeek = () => {
+    abVideo.currentTime = seconds;
+    updateAbUiState(seconds);
+    abVideo.play().catch(() => {});
+  };
+  if (abVideo.readyState >= 1) {
+    runSeek();
+  } else {
+    abVideo.addEventListener('loadedmetadata', runSeek, { once: true });
+    abVideo.load();
+  }
+}
+
+abPlayBeforeBtn?.addEventListener('click', () => seekAbExample(0.0));
+abPlayAfterBtn?.addEventListener('click', () => seekAbExample(20.0));
+
+abVideo?.addEventListener('timeupdate', () => updateAbUiState(abVideo.currentTime));
+abVideo?.addEventListener('seeked', () => updateAbUiState(abVideo.currentTime));
+abVideo?.addEventListener('play', () => {
+  if (video && !video.paused) video.pause();
+});
+video?.addEventListener('play', () => {
+  if (abVideo && !abVideo.paused) abVideo.pause();
+});
 
 // Fullscreen Lightbox for crisp screenshot inspection
 const lightbox = document.getElementById('lightbox');
